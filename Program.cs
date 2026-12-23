@@ -1,4 +1,6 @@
-﻿namespace LedProject;
+﻿using System.Drawing;
+
+namespace LedProject;
 
 public class Program
 {
@@ -6,26 +8,42 @@ public class Program
 
     private static void Main()
     {
-        var leds = new LedLayout([50, 45, 30, 20, 10]);
-        var strip = new LedStrip(leds.PixelCount);
+        var ledLayout = new LedLayout([50, 48, 47, 38, 41, 33, 28, 25, 21, 15, 4]);
+        var strip = new LedStrip(ledLayout.PixelCount);
+        var effects = new IEffect[] {new Twinkle(),  new Fader(), new Blinker(), new Spinner(), new LayerBounce(), new Snowfall()};
         
+        Color[] colors = new Color[ledLayout.PixelCount];
 
-        /*Color baseColor = Color.BlueViolet;
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+
+        Random rnd = new Random();
+        IEffect effect = effects[rnd.Next(0,effects.Length)];
+        Console.WriteLine("Current Effect: {0}", effect.Name);
+
+        var schedule = new LightSchedule(new TimeOnly(16, 0, 0), new TimeOnly(01, 00, 00)); //Time in UTC+2
+
         while (true)
         {
-            for (int i = 0; i < PixelCount; i++)
+            if (!schedule.IsOn(TimeOnly.FromDateTime(DateTime.Now)))
             {
-                double opacity = 0.5 + 0.5 * Math.Sin(i * 0.4);
-                opacity = opacity * opacity;                   
-                Color c = Color.FromArgb(
-                    (int)(baseColor.R * opacity),
-                    (int)(baseColor.G * opacity),
-                    (int)(baseColor.B * opacity));
-                strip.Image.SetPixel(i, 0, c);
+                Array.Fill(colors, Color.Black);
+                strip.Show(colors);
+                Thread.Sleep(30000);
+                continue;
             }
 
-            strip.Update();
-            Thread.Sleep(500);
-        }*/
+            double t = clock.Elapsed.TotalSeconds;
+            if (effect.SwitchDuration < t && schedule.IsOn(TimeOnly.FromDateTime(DateTime.Now)))
+            {
+                effect = effects[rnd.Next(0,effects.Length)];
+                effect.Reset(ChristmasPalettes.All[Random.Shared.Next(ChristmasPalettes.All.Count)]);
+                Console.WriteLine("Current Effect: {0}", effect.Name);
+                clock = System.Diagnostics.Stopwatch.StartNew();
+            }
+            effect.Render(ledLayout, colors);
+            strip.Show(colors);
+            
+            Thread.Sleep(effect.WaitDuration);
+        }
     }
 }

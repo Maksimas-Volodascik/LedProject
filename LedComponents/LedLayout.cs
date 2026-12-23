@@ -20,8 +20,10 @@ public class LedLayout
             for (int layerPixel = 0; layerPixel < layers[layer]; layerPixel++, i++)
             {
                 LayerOfPixel[i] = layer;
-                PosOfPixel[i] = layerPixel / layers[layer];
+                PosOfPixel[i] = (double)layerPixel / layers[layer];
             }
         }
+        Console.WriteLine("PixelCount: {0}", PixelCount);
+        Console.WriteLine("LayerCount: {0}", LayerCount);
     }
 }

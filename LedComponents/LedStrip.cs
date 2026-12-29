@@ -6,7 +6,7 @@ using Iot.Device.Ws28xx;
 
 public class LedStrip
 {
-    public double MaxBrightness = 0.5;
+    public double MaxBrightness = 0.09;
     public int PixelCount;
     private readonly SpiDevice spi;
     private readonly Ws2812b strip;  

@@ -20,7 +20,7 @@ public class Program
         IEffect effect = effects[rnd.Next(0,effects.Length)];
         Console.WriteLine("Current Effect: {0}", effect.Name);
 
-        var schedule = new LightSchedule(new TimeOnly(16, 0, 0), new TimeOnly(01, 00, 00)); //Time in UTC+2
+        var schedule = new LightSchedule(new TimeOnly(12, 0, 0), new TimeOnly(01, 00, 00)); //Time in UTC+2
 
         while (true)
         {
@@ -33,7 +33,7 @@ public class Program
             }
 
             double t = clock.Elapsed.TotalSeconds;
-            if (effect.SwitchDuration < t && schedule.IsOn(TimeOnly.FromDateTime(DateTime.Now)))
+            if (5 < t && schedule.IsOn(TimeOnly.FromDateTime(DateTime.Now)))
             {
                 effect = effects[rnd.Next(0,effects.Length)];
                 effect.Reset(ChristmasPalettes.All[Random.Shared.Next(ChristmasPalettes.All.Count)]);

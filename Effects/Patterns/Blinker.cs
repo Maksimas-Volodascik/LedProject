@@ -4,12 +4,10 @@ using LedProject;
 public class Blinker : IEffect
 {
     public string Name => "Blinker Effect";
-    public int SwitchDuration => 5; //seconds
+    public int SwitchDuration => 60; //seconds
     public int WaitDuration => 500; //milliseconds
     private IReadOnlyList<Color> _baseColor = new[] { Color.FromArgb(255, 0, 0), Color.FromArgb(255, 0, 255)} ;
     private Color _ledOff = Color.FromArgb(0, 0, 0);
-    private bool _isTurningOn = true;
-    private double _brightness = 0.5;
     private int _colorOrder = 0;
 
     public void Render(LedLayout ledLayout, Color[] colors)
@@ -32,8 +30,6 @@ public class Blinker : IEffect
     }
     public void Reset(IReadOnlyList<Color> palette)
     {
-        _isTurningOn = true;
-        _brightness = 0.5;
         _colorOrder = 0;
         _baseColor = palette;
     }

@@ -5,7 +5,7 @@ public class LayerBounce : IEffect
 {
     public string Name => "Layer Bounce Effect";
     public int SwitchDuration => 45; //seconds
-    public int WaitDuration => 40; //milliseconds
+    public int WaitDuration => 160; //milliseconds
     private IReadOnlyList<Color> _baseColor = new[] { Color.FromArgb(255, 0, 0), Color.FromArgb(255, 0, 255)} ;
     private Color _ledOff = Color.FromArgb(0, 0, 0);
     private int _layer = 0; //current active layer

@@ -4,7 +4,7 @@ using LedProject;
 public class Spinner : IEffect
 {
     public string Name => "Spinner Effect";
-    public int SwitchDuration => 5; //seconds
+    public int SwitchDuration => 60; //seconds
     public int WaitDuration => 50; //milliseconds
     private IReadOnlyList<Color> _baseColor = new[] { Color.FromArgb(255, 0, 0), Color.FromArgb(255, 0, 255)} ;
     private Color _ledOff = Color.FromArgb(0, 0, 0);

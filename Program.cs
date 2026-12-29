@@ -33,7 +33,7 @@ public class Program
             }
 
             double t = clock.Elapsed.TotalSeconds;
-            if (5 < t && schedule.IsOn(TimeOnly.FromDateTime(DateTime.Now)))
+            if (effect.SwitchDuration < t && schedule.IsOn(TimeOnly.FromDateTime(DateTime.Now)))
             {
                 effect = effects[rnd.Next(0,effects.Length)];
                 effect.Reset(ChristmasPalettes.All[Random.Shared.Next(ChristmasPalettes.All.Count)]);
